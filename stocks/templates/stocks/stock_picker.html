@@ -1,0 +1,101 @@
+
+<!-- stock_picker.html -->
+<!-- Page where user selects stocks to track -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Tracker - Pick Your Stocks</title>
+
+    <style>
+        /* Basic dark theme styling */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto; /* center content */
+            padding: 20px;
+            background: #1a1a2e;
+            color: #eee;
+        }
+
+        h1 { color: #e94560; }
+
+        /* Each stock row */
+        .stock-item {
+            padding: 10px;
+            margin: 8px 0;
+            background: #16213e;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Submit button */
+        button {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c73652;
+        }
+
+        /* Checkbox styling */
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📈 Live Stock Tracker</h1>
+    <h3>Select stocks you want to track:</h3>
+
+    <!-- Form sends data using POST method -->
+    <form method="POST">
+
+        {% csrf_token %}
+        <!-- Required for security in Django forms -->
+
+        <!-- Loop through all stocks passed from views.py -->
+        {% for stock in stocks %}
+
+            <div class="stock-item">
+
+                <!-- Checkbox for selecting stock -->
+                <!-- name="tickers[]" allows multiple values -->
+                <input 
+                    type="checkbox"
+                    name="tickers[]"
+                    value="{{ stock.ticker }}"
+                >
+
+                <!-- Display stock name and ticker -->
+                <label>
+                    {{ stock.name }} ({{ stock.ticker }})
+                </label>
+
+            </div>
+
+        {% endfor %}
+
+        <!-- Submit button -->
+        <button type="submit">
+            Track Selected Stocks →
+        </button>
+
+    </form>
+
+</body>
+</html>
+

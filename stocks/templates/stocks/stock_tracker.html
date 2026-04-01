@@ -1,0 +1,95 @@
+<!-- stock_tracker.html -->
+<!-- This page shows the live price table for selected stocks -->
+<!-- It uses JavaScript WebSocket to receive real time price updates -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Stock Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #eee;
+        }
+        h1 { color: #e94560; }
+        
+        table {
+            /* The price table */
+            width: 100%;
+            border-collapse: collapse; /* removes space between cells */
+            margin-top: 20px;
+        }
+        
+        th {
+            /* Table header row */
+            background: #16213e;
+            padding: 12px;
+            text-align: left;
+            color: #e94560;
+        }
+        
+        td {
+            /* Table data cells */
+            padding: 12px;
+            border-bottom: 1px solid #16213e;
+        }
+        
+        tr:hover { background: #16213e; } /* highlight row on hover */
+        
+        .positive { color: #00ff88; } /* green for price going up */
+        .negative { color: #ff4444; } /* red for price going down */
+        
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 20px;
+            background: #16213e;
+            color: #eee;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-btn">← Back to picker</a>
+    <h1>📊 Live Stock Prices</h1>
+    <p>Prices update every 10 seconds automatically.</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Stock</th>
+                <th>Price (₹)</th>
+                <th>Change</th>
+            </tr>
+        </thead>
+        <tbody id="stock-table-body">
+            <!-- JavaScript will fill this with live data -->
+            <!-- We leave it empty because prices come via WebSocket -->
+            <tr>
+                <td colspan="3" style="text-align:center">
+                    Connecting to live feed...
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Pass Django data to JavaScript -->
+    <!-- We need to tell JavaScript which tickers to track -->
+    <script>
+        // Convert Django template variable to JavaScript variable
+        // {{ tickers|safe }} outputs the Python list as a JavaScript array
+        // |safe tells Django "don't escape this value"
+        const TICKERS = {{ tickers|safe }};
+        // Example result: const TICKERS = ["RELIANCE.NS", "TCS.NS"];
+        
+        console.log("Tracking tickers:", TICKERS);
+        // console.log prints to browser's developer console
+        // Useful for debugging — press F12 in browser to see it
+    </script>
+</body>
+</html>
